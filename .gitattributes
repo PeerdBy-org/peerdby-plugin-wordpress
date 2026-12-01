@@ -1,0 +1,18 @@
+# Fichiers de développement exclus d'une archive tirée de git (`git archive`), comme de tools/build-zip.py.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.distignore export-ignore
+/.spec-workflow export-ignore
+/composer.json export-ignore
+/composer.lock export-ignore
+/phpcs.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/Makefile export-ignore
+/tests export-ignore
+/tools export-ignore
+/.github export-ignore
+/README.md export-ignore
+/CHANGELOG.md export-ignore
+/cliff.toml export-ignore
+/wiki export-ignore

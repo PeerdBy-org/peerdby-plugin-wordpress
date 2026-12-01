@@ -1,0 +1,72 @@
+# Publication du wiki (spec plugin-wordpress, D-12 ; décision du 01/12).
+#
+# Le wiki se rédige dans le dépôt, dossier wiki/ : il est relu et versionné avec le code. Ce workflow le recopie tel quel dans le
+# wiki GitHub du dépôt (le dépôt git <dépôt>.wiki.git) : une page retirée de wiki/ l'est aussi du wiki. Déclenché par une poussée
+# sur main qui touche wiki/, ou à la main.
+# GitHub ne crée le dépôt du wiki qu'avec sa première page, saisie sur le site (onglet Wiki). Tant qu'elle n'existe pas, le
+# workflow le dit par un avertissement et s'arrête sans erreur ; relancez-le ensuite (Actions → wiki → Run workflow). Toute autre
+# erreur (droits, réseau) le fait échouer.
+# Secrets : aucun. GITHUB_TOKEN (contents: write) écrit dans le wiki du dépôt ; il passe par un en-tête HTTP, jamais dans une
+# adresse ni dans la configuration du clone. Action épinglée par SHA, celle de release.yml : checkout v7.0.1.
+
+name: wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ["wiki/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+# Une publication à la fois : la dernière poussée gagne, dans l'ordre.
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publication:
+    name: publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # écrire dans le wiki du dépôt
+    steps:
+      - name: Dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          basic="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::${basic}"
+          header="AUTHORIZATION: basic ${basic}"
+          url="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
+          if ! out="$(git -c http.extraheader="$header" ls-remote "$url" 2>&1)"; then
+            if grep -qi "not found" <<<"$out"; then
+              echo "::warning title=Wiki absent::Le wiki n'existe pas encore : créez sa première page sur GitHub (onglet Wiki), puis relancez ce workflow."
+              exit 0
+            fi
+            echo "$out"
+            exit 1
+          fi
+          git -c http.extraheader="$header" clone --quiet --depth 1 "$url" wiki-depot
+          find wiki-depot -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a wiki/. wiki-depot/
+          cd wiki-depot
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Le wiki est déjà à jour."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Wiki : ${GITHUB_SHA::7}"
+          git -c http.extraheader="$header" push --quiet origin HEAD
+          echo "Wiki publié depuis ${GITHUB_SHA::7}."

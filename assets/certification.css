@@ -1,0 +1,26 @@
+/*
+ * Le badge Peerdby et ses détails de certification (décision du 01/12).
+ *
+ * `.peerdby-badge` contient l'ancrage de badge.js, qui insère le badge juste devant lui, puis le bloc <details> : les
+ * détails suivent le badge où qu'il soit placé. Le conteneur garde toute la largeur de la colonne : badge.js choisit sa
+ * mise en page d'après la largeur de son conteneur (au-dessous de 600 px, le pied de la fiche passe sur deux lignes).
+ * Seuls les détails sont limités à 560 px, la largeur de la fiche, alignée à gauche comme elle : centrés dans cette
+ * largeur, ils le sont sous le badge. Repliés par défaut, ils se déplient au clic.
+ * #767676 plutôt que #777 : c'est le gris le plus clair qui garde le contraste du WCAG AA (4,5:1) sur fond blanc.
+ * Une classe par élément : un thème les surcharge sans peine.
+ */
+.peerdby-certification {
+	max-width: 560px;
+	margin-top: 0.75rem;
+	text-align: center;
+	font-size: 0.875rem;
+	color: #767676;
+}
+
+.peerdby-certification summary {
+	cursor: pointer;
+}
+
+.peerdby-certification p {
+	margin: 0.5rem 0 0;
+}

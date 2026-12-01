@@ -1,0 +1,15 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 8
+	# Les rappels de crochets reçoivent ce que d'autres extensions leur passent : les types des docblocs
+	# ne sont pas une garantie, d'où des contrôles défensifs que PHPStan ne doit pas tenir pour inutiles.
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- peerdby.php
+		- uninstall.php
+		- src
+		- blocks
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php

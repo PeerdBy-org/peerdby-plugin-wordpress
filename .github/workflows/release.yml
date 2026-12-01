@@ -1,0 +1,121 @@
+# Publication du plugin (spec plugin-wordpress, REQ-9, D-12 ; lot 7).
+#
+# Déclenchée par la poussée d'un tag vX.Y.Z : ni branche, ni PR (quota de minutes). Le tag se pose par `make release-tag` et se
+# pousse après main, seul (README.md, « Publier une version »). À la main (Actions → release → Run workflow), sur une branche :
+# une répétition, qui fait toute la vérification sur la version de l'en-tête, sans rien publier.
+#   verification (contents: read) : le tag, les trois numéros de version, CHANGELOG.md, la section Changelog du readme.txt et
+#     la copie de badge.js (comparée à l'empreinte que sert la production, D-13) s'accordent : tools/release.py check. Puis
+#     les cibles make du poste : vendor, lint, stan, test, check-zip (archive, puis Plugin Check sur son contenu exact).
+#     L'archive, son empreinte SHA-256 et les notes de version (sa section de CHANGELOG.md) passent au job suivant.
+#   publication (contents: write) : relit l'empreinte, puis crée la version GitHub du tag, avec l'archive et l'empreinte.
+#     Ce job n'exécute rien du dépôt : ni checkout, ni make.
+# Rejeu local : make vendor lint stan test check-zip (podman du runner ubuntu-24.04 ; les mêmes images que sur le poste).
+# Secrets : aucun. GITHUB_TOKEN lit le dépôt et sert à Composer pour ses téléchargements depuis GitHub (COMPOSER_AUTH),
+# puis crée la version. Actions épinglées par SHA, celles de StaticWebsite (relevées le 22/10/2026, publiées depuis plus de
+# 7 jours) : checkout v7.0.1, upload-artifact v7.0.2, download-artifact v8.0.2.
+
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+permissions: {}
+
+# Une publication par tag, jamais deux à la fois.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verification:
+    name: verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read # lire le dépôt (privé)
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Version (tag, peerdby.php, readme.txt, CHANGELOG.md, badge.js)
+        id: version
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          # Sur un tag, le tag ; en répétition, la version de l'en-tête.
+          if [ "$REF_TYPE" = "tag" ]; then tag="$REF_NAME"; else tag="v$(python3 -I tools/release.py version)"; fi
+          python3 -I tools/release.py check "$tag"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+      - name: Outils du runner
+        run: |
+          set -euo pipefail
+          podman version --format 'podman {{.Client.Version}}'
+          python3 --version
+      - name: Outils de développement (make vendor)
+        env:
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
+        run: make vendor
+      - name: Normes (make lint)
+        run: make lint
+      - name: Analyse statique (make stan)
+        run: make stan
+      - name: Tests (make test)
+        run: make test
+      - name: Archive et Plugin Check (make check-zip)
+        run: make check-zip
+      - name: Empreinte et notes de version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p livrable
+          cp "dist/peerdby-${VERSION}.zip" livrable/
+          (cd livrable && sha256sum "peerdby-${VERSION}.zip" > "peerdby-${VERSION}.zip.sha256")
+          python3 -I tools/release.py notes "$VERSION" > livrable/notes.md
+          cat livrable/*.sha256
+      - name: Livrable
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: livrable
+          path: livrable/
+          if-no-files-found: error
+          retention-days: 1
+
+  publication:
+    name: publication
+    needs: verification
+    # Une répétition (Run workflow sur une branche) ne publie rien.
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # créer la version GitHub du tag et y joindre l'archive
+    steps:
+      - name: Livrable
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: livrable
+          path: livrable
+      - name: Version GitHub
+        working-directory: livrable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.verification.outputs.version }}
+        run: |
+          set -euo pipefail
+          sha256sum --check "peerdby-${VERSION}.zip.sha256"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Peerdby ${VERSION}" --notes-file notes.md \
+            "peerdby-${VERSION}.zip" "peerdby-${VERSION}.zip.sha256"

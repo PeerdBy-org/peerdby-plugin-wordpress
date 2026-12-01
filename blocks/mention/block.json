@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peerdby/mention",
+	"title": "Peerdby statement",
+	"category": "widgets",
+	"icon": "awards",
+	"description": "Places the Peerdby badge and certification details of this post or page. Kept for the pages that carry it: the Peerdby badge block replaces it.",
+	"keywords": [ "peerdby", "certification" ],
+	"textdomain": "peerdby",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"inserter": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "peerdby-certification"
+}

@@ -1,0 +1,22 @@
+# Ce qui n'entre pas dans l'archive du plugin (lue par tools/build-zip.py).
+.git
+.gitignore
+.gitattributes
+.distignore
+.spec-workflow
+.phpunit.result.cache
+composer.json
+composer.lock
+phpcs.xml.dist
+phpstan.neon.dist
+phpunit.xml.dist
+Makefile
+vendor
+tests
+tools
+dist
+README.md
+.github
+CHANGELOG.md
+cliff.toml
+wiki

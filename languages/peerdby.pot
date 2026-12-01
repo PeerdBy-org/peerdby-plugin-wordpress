@@ -1,0 +1,355 @@
+# Copyright (C) 2026 Peerdby
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Peerdby 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T12:18:19+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: peerdby\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: peerdby.php
+msgid "Peerdby"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: peerdby.php
+msgid "https://github.com/PeerdBy-org/peerdby-plugin-wordpress/wiki"
+msgstr ""
+
+#. Description of the plugin
+#: peerdby.php
+msgid "Shows the Peerdby certification of your posts and pages: the statement, the structured data, the badge and an optional Markdown version."
+msgstr ""
+
+#. Author URI of the plugin
+#: peerdby.php
+msgid "https://www.peerdby.com/"
+msgstr ""
+
+#: src/admin/class-meta-box.php:91
+msgid "Expert card"
+msgstr ""
+
+#: src/admin/class-meta-box.php:92
+msgid "Pill that unfolds the card"
+msgstr ""
+
+#: src/admin/class-meta-box.php:93
+msgid "Simple pill"
+msgstr ""
+
+#: src/admin/class-meta-box.php:94
+msgid "No badge"
+msgstr ""
+
+#: src/admin/class-meta-box.php:99
+msgid "Certificate identifier"
+msgstr ""
+
+#: src/admin/class-meta-box.php:105
+msgid "Check"
+msgstr ""
+
+#: src/admin/class-meta-box.php:108
+msgid "Badge"
+msgstr ""
+
+#. translators: %s: title of the page.
+#: src/admin/class-notices.php:94
+#, php-format
+msgid "Peerdby: the certificate of “%s” is suspended; the page no longer shows its certification."
+msgstr ""
+
+#. translators: %s: title of the page.
+#: src/admin/class-notices.php:96
+#, php-format
+msgid "Peerdby: the certificate of “%s” is revoked; the page no longer shows its certification."
+msgstr ""
+
+#: src/admin/class-notices.php:98
+msgid "See the reason"
+msgstr ""
+
+#. translators: 1: title of the page, 2: date of the check, 3: what the check found.
+#: src/admin/class-notices.php:103
+#, php-format
+msgid "Peerdby: the last check of “%1$s”, on %2$s, failed: %3$s. Without a fix, its certificate may be suspended."
+msgstr ""
+
+#: src/admin/class-notices.php:108
+msgid "Edit the page"
+msgstr ""
+
+#: src/admin/class-rest.php:131
+msgid "This is not a Peerdby certificate identifier. It reads CERT-, the year, a dash, then 12 lowercase letters and digits."
+msgstr ""
+
+#: src/admin/class-rest.php:164
+msgid "Too many requests: try again in a minute."
+msgstr ""
+
+#. translators: %s: Peerdby origin used for testing.
+#: src/admin/class-settings-page.php:69
+#: src/admin/class-state-view.php:229
+#, php-format
+msgid "Peerdby (staging): %s."
+msgstr ""
+
+#: src/admin/class-settings-page.php:77
+msgid "Content types"
+msgstr ""
+
+#: src/admin/class-settings-page.php:80
+msgid "Posts"
+msgstr ""
+
+#: src/admin/class-settings-page.php:81
+msgid "Pages"
+msgstr ""
+
+#: src/admin/class-settings-page.php:85
+msgid "Default positions"
+msgstr ""
+
+#: src/admin/class-settings-page.php:88
+msgid "Place the badge and its certification details at the end of the content, when a page does not place them"
+msgstr ""
+
+#: src/admin/class-settings-page.php:89
+msgid "Turn off for a theme that places the Peerdby blocks in its templates."
+msgstr ""
+
+#: src/admin/class-settings-page.php:93
+msgid "Markdown version"
+msgstr ""
+
+#: src/admin/class-settings-page.php:96
+msgid "Serve a Markdown version of each linked page, at its address followed by .md"
+msgstr ""
+
+#: src/admin/class-settings-page.php:97
+msgid "Leave it off if another plugin already serves your pages in Markdown."
+msgstr ""
+
+#: src/admin/class-state-view.php:47
+msgid "Enter the identifier of the Peerdby certificate of this page, or paste its verification link."
+msgstr ""
+
+#: src/admin/class-state-view.php:55
+msgid "The certificate has not been read yet."
+msgstr ""
+
+#: src/admin/class-state-view.php:63
+msgid "No certificate has this identifier."
+msgstr ""
+
+#: src/admin/class-state-view.php:82
+msgid "No successful read for more than 24 hours: nothing is shown on the page anymore."
+msgstr ""
+
+#: src/admin/class-state-view.php:100
+msgid "Certificate suspended: nothing is shown on the page. The reason is on the verification page."
+msgstr ""
+
+#: src/admin/class-state-view.php:104
+msgid "Certificate revoked: nothing is shown on the page."
+msgstr ""
+
+#: src/admin/class-state-view.php:109
+msgid "This certificate no longer provides a statement: nothing is shown."
+msgstr ""
+
+#. translators: %s: address the certificate is attached to.
+#: src/admin/class-state-view.php:116
+#, php-format
+msgid "This certificate is attached to another address: %s. Nothing is shown on this page. If the page has moved, declare its move on the certificate page."
+msgstr ""
+
+#: src/admin/class-state-view.php:124
+msgid "Certificate awaiting attachment: publish this page, then attach its address on the certificate page, in your Peerdby space."
+msgstr ""
+
+#: src/admin/class-state-view.php:128
+msgid "Awaiting attachment: Peerdby only monitors this page once its address is attached. Attach it on the certificate page, in your Peerdby space. The statement and the structured data are already on the page."
+msgstr ""
+
+#: src/admin/class-state-view.php:133
+msgid "This page is not published yet: its address will be checked against the certificate once it is."
+msgstr ""
+
+#: src/admin/class-state-view.php:138
+msgid "Certified by Peerdby. Changing the text of this page may suspend its certificate."
+msgstr ""
+
+#: src/admin/class-state-view.php:149
+msgid "No check yet."
+msgstr ""
+
+#. translators: 1: date of the check, 2: what the check found.
+#: src/admin/class-state-view.php:155
+#, php-format
+msgid "Last check, on %1$s: %2$s."
+msgstr ""
+
+#: src/admin/class-state-view.php:169
+msgid "content found"
+msgstr ""
+
+#: src/admin/class-state-view.php:171
+msgid "the page redirects to another address"
+msgstr ""
+
+#: src/admin/class-state-view.php:173
+msgid "the published text differs from the text signed by the expert"
+msgstr ""
+
+#: src/admin/class-state-view.php:175
+msgid "the page could not be read"
+msgstr ""
+
+#: src/admin/class-state-view.php:177
+msgid "no check yet"
+msgstr ""
+
+#: src/admin/class-state-view.php:188
+msgid "certified"
+msgstr ""
+
+#: src/admin/class-state-view.php:190
+msgid "awaiting attachment"
+msgstr ""
+
+#: src/admin/class-state-view.php:192
+msgid "suspended"
+msgstr ""
+
+#: src/admin/class-state-view.php:194
+msgid "revoked"
+msgstr ""
+
+#: src/admin/class-state-view.php:206
+msgid "Peerdby asks to slow down: the state will be read again later."
+msgstr ""
+
+#: src/admin/class-state-view.php:210
+msgid "Peerdby is not responding: the certificate could not be read."
+msgstr ""
+
+#. translators: 1: last known status, 2: date of the last successful read.
+#: src/admin/class-state-view.php:214
+#, php-format
+msgid "Peerdby is not responding. Last known state: %1$s, on %2$s. After 24 hours, nothing is shown anymore."
+msgstr ""
+
+#: src/admin/class-state-view.php:233
+msgid "Credentials configured."
+msgstr ""
+
+#: src/class-privacy.php:25
+msgid "This site uses the Peerdby plugin to show the certification of some of its pages by an expert."
+msgstr ""
+
+#: src/class-privacy.php:26
+msgid "On a certified page, your browser loads the data of the Peerdby badge and the photo of the expert from the servers of Peerdby (peerdby.com). Peerdby then receives your IP address and the address of this site."
+msgstr ""
+
+#: src/class-privacy.php:27
+msgid "The server of this site also asks Peerdby, about once an hour, for the state of the certificates of its pages. These requests carry no data about visitors."
+msgstr ""
+
+#. translators: %s: address of the privacy policy of Peerdby.
+#: src/class-privacy.php:30
+#, php-format
+msgid "Privacy policy of Peerdby: %s"
+msgstr ""
+
+#: assets/meta-box.js:53
+msgid "Copy"
+msgstr ""
+
+#: assets/meta-box.js:111
+msgid "The badge and its certification details appear at the end of the article."
+msgstr ""
+
+#: assets/meta-box.js:112
+msgid "Default positions are off: nothing appears until the badge is placed in the article."
+msgstr ""
+
+#: assets/meta-box.js:118
+msgid "To place them, paste [peerdby_badge] in the article."
+msgstr ""
+
+#: assets/meta-box.js:124
+msgid "Place them in the article to see them here and move them."
+msgstr ""
+
+#: assets/meta-box.js:126
+msgid "Place in the article"
+msgstr ""
+
+#: assets/meta-box.js:177
+msgid "Open the certificate"
+msgstr ""
+
+#: assets/meta-box.js:183
+msgid "Verification page"
+msgstr ""
+
+#. translators: %s: date and time of the last successful read.
+#: assets/meta-box.js:193
+#, js-format
+msgid "Read from Peerdby on %s."
+msgstr ""
+
+#: assets/meta-box.js:210
+msgid "Peerdby is not responding."
+msgstr ""
+
+#: blocks/badge/index.js:23
+msgid "Peerdby badge: it appears here on the published page."
+msgstr ""
+
+#: blocks/mention/index.js:14
+msgid "Peerdby certification statement: it appears here on the published page."
+msgstr ""
+
+#: blocks/badge/block.json
+msgctxt "block title"
+msgid "Peerdby badge"
+msgstr ""
+
+#: blocks/badge/block.json
+msgctxt "block description"
+msgid "Places the Peerdby badge of this post or page, with its certification details. Its form is chosen in the Peerdby box."
+msgstr ""
+
+#: blocks/badge/block.json
+#: blocks/mention/block.json
+msgctxt "block keyword"
+msgid "peerdby"
+msgstr ""
+
+#: blocks/badge/block.json
+#: blocks/mention/block.json
+msgctxt "block keyword"
+msgid "certification"
+msgstr ""
+
+#: blocks/mention/block.json
+msgctxt "block title"
+msgid "Peerdby statement"
+msgstr ""
+
+#: blocks/mention/block.json
+msgctxt "block description"
+msgid "Places the Peerdby badge and certification details of this post or page. Kept for the pages that carry it: the Peerdby badge block replaces it."
+msgstr ""
