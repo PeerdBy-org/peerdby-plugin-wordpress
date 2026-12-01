@@ -65,7 +65,7 @@ final class Meta_Box {
 			(string) hash_file( 'crc32b', PEERDBY_PLUGIN_DIR . 'assets/meta-box.js' ),
 			array( 'in_footer' => true )
 		);
-		wp_set_script_translations( 'peerdby-admin', 'peerdby', PEERDBY_PLUGIN_DIR . 'languages' );
+		wp_set_script_translations( 'peerdby-admin', 'peerdby' );
 		wp_add_inline_script(
 			'peerdby-admin',
 			'window.peerdbyMetaBox = ' . wp_json_encode(

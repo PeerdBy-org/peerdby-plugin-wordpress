@@ -26,14 +26,5 @@ final class Blocks {
 			PEERDBY_PLUGIN_DIR . 'blocks/badge',
 			array( 'render_callback' => array( Render::class, 'block_badge' ) )
 		);
-		// WordPress ne cherche les traductions d'un script de bloc que dans le dossier global des langues :
-		// celles livrées avec le plugin s'y ajoutent ici.
-		foreach ( array( 'peerdby/mention', 'peerdby/badge' ) as $block ) {
-			wp_set_script_translations(
-				generate_block_asset_handle( $block, 'editorScript' ),
-				'peerdby',
-				PEERDBY_PLUGIN_DIR . 'languages'
-			);
-		}
 	}
 }

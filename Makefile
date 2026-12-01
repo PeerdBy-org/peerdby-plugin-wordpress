@@ -128,8 +128,8 @@ release-tag: ## Commite la version préparée et pose son tag annoté, sans rien
 badge: ## Copie badge.js du Registry et note sa provenance : make badge REGISTRY=../Registry
 	python3 tools/update-badge.py $(REGISTRY)
 
-i18n: ## Régénère le modèle de traduction, compile le français (.mo et .json)
+i18n: ## Régénère le modèle de traduction et met à jour le français (.po), à importer sur translate.wordpress.org
 	$(RUN) --user 0 -v $(CURDIR):/app -w /app --entrypoint sh $(CLI_IMAGE) -c \
 		'wp i18n make-pot . languages/peerdby.pot --domain=peerdby --allow-root \
 			--exclude=vendor,tests,tools,dist,assets/badge.js,.spec-workflow \
-		&& wp i18n make-mo languages --allow-root && wp i18n make-json languages --no-purge --allow-root'
+		&& wp i18n update-po languages/peerdby.pot languages --allow-root'

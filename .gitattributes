@@ -17,3 +17,4 @@
 /cliff.toml export-ignore
 /wiki export-ignore
 /.wordpress-org export-ignore
+/languages export-ignore

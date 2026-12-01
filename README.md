@@ -36,7 +36,7 @@ Tout passe par `make`, en conteneur (podman) : le poste n'a pas besoin de PHP.
 | `make up` | WordPress d'essai sur `http://localhost:8091`, l'extension montée en lecture seule |
 | `make check` | Plugin Check, l'outil de l'équipe de revue de WordPress.org, sur le contenu exact de l'archive : tous ses contrôles, statiques et à l'exécution |
 | `make zip` | archive installable, dans `dist/` |
-| `make i18n` | modèle de traduction, et français compilé |
+| `make i18n` | modèle de traduction (`.pot`) et mise à jour du français (`.po`), à importer sur translate.wordpress.org |
 | `make badge REGISTRY=…` | copie `badge.js` du Registry, sans le modifier, et note sa provenance |
 | `make changelog`, `make release`, `make release-tag` | journal des versions et publication : voir plus bas |
 
@@ -90,7 +90,9 @@ L'extension est destinée au répertoire de WordPress.org, sous l'identifiant `p
      `SVN_PASSWORD` ; ils ne servent qu'au job `wordpress-org` ;
    - sur WordPress.org, activer la confirmation des versions : une version envoyée attend qu'on la confirme avant d'être
      distribuée aux sites ;
-   - envoyer la version acceptée : Actions → release → Run workflow, sur son tag.
+   - envoyer la version acceptée : Actions → release → Run workflow, sur son tag ;
+   - sur translate.wordpress.org, demander les droits de relecture du français (« Project Translation Editor ») et y
+     importer `languages/peerdby-fr_FR.po`. L'archive ne livre aucune traduction : WordPress.org les distribue aux sites.
 3. **Ensuite, chaque tag `vX.Y.Z`** envoie la version au SVN de WordPress.org, après la version GitHub et avec la même archive :
    `trunk`, puis `tags/X.Y.Z` (`tools/wordpress-org.sh`). Les images de la page du répertoire (icône, bannière, captures) se
    rangent dans `.wordpress-org/`, publié dans `assets`.

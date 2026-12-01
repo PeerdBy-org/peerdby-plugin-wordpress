@@ -35,10 +35,9 @@ final class Plugin {
 	}
 
 	/**
-	 * Traductions de l'interface, métadonnées, blocs.
+	 * Métadonnées, style, blocs. Les traductions viennent de translate.wordpress.org : WordPress les charge seul.
 	 */
 	public static function init(): void {
-		load_plugin_textdomain( 'peerdby', false, dirname( plugin_basename( PEERDBY_PLUGIN_FILE ) ) . '/languages' );
 		Meta::register();
 		Render::register_style();
 		Blocks::register();
