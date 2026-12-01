@@ -3,7 +3,7 @@
  * Plugin Name:       Peerdby
  * Plugin URI:        https://github.com/PeerdBy-org/peerdby-plugin-wordpress/wiki
  * Description:       Shows the Peerdby certification of your posts and pages: the expert badge and its details, the structured data and an optional Markdown version.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 7.1
  * Requires PHP:      7.4
  * Author:            Peerdby
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PEERDBY_PLUGIN_VERSION', '0.1.0' );
+define( 'PEERDBY_PLUGIN_VERSION', '0.1.1' );
 define( 'PEERDBY_PLUGIN_FILE', __FILE__ );
 define( 'PEERDBY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
