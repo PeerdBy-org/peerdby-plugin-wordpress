@@ -398,6 +398,23 @@ final class Markdown_Converter {
 	}
 
 	/**
+	 * Clôture d'un bloc de code, plus longue que toute suite d'accents graves de son texte : une ligne du code ne peut donc
+	 * pas la refermer avant la fin, et rendre la suite à la lecture Markdown, HTML brut compris (CommonMark, « fenced code
+	 * blocks »). Le texte d'un bloc de code n'est pas échappé : Markdown l'affiche tel quel.
+	 *
+	 * @param string $code Texte du bloc.
+	 */
+	private static function fence( string $code ): string {
+		$longest = 0;
+		if ( preg_match_all( '/`+/', $code, $runs ) > 0 ) {
+			foreach ( $runs[0] as $run ) {
+				$longest = max( $longest, strlen( $run ) );
+			}
+		}
+		return str_repeat( '`', max( 3, $longest + 1 ) );
+	}
+
+	/**
 	 * Ferme le bloc en cours.
 	 */
 	private function flush(): void {
@@ -405,7 +422,8 @@ final class Markdown_Converter {
 			$code       = rtrim( $this->line );
 			$this->line = '';
 			if ( '' !== trim( $code ) ) {
-				$this->push( "```\n" . $code . "\n```", false );
+				$fence = self::fence( $code );
+				$this->push( $fence . "\n" . $code . "\n" . $fence, false );
 			}
 			return;
 		}

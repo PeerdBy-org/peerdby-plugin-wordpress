@@ -83,7 +83,9 @@ final class Markdown {
 				header( $header, false );
 			}
 		}
-		echo $markdown; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texte Markdown, échappé par Markdown_Converter.
+		// Markdown, served as text/markdown with nosniff: browsers never parse it as HTML, and an HTML escaping function
+		// would corrupt it. Markdown_Converter escapes the text and fences each code block beyond its own backticks.
+		echo $markdown; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markdown, escaped by Markdown_Converter.
 		exit;
 	}
 

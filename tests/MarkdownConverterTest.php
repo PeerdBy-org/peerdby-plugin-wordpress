@@ -65,6 +65,20 @@ final class MarkdownConverterTest extends Peerdby_Test_Case {
 		);
 	}
 
+	public function test_a_code_block_cannot_be_closed_by_its_own_text(): void {
+		$markdown = $this->convert(
+			"<pre><code>avant\n```\n&lt;img src=x onerror=alert(1)&gt;\n`````\naprès</code></pre><p>Suite.</p>"
+		);
+		$this->assertSame(
+			"``````\navant\n```\n<img src=x onerror=alert(1)>\n`````\naprès\n``````\n\nSuite.",
+			$markdown
+		);
+	}
+
+	public function test_a_code_block_without_backticks_keeps_three(): void {
+		$this->assertSame( "```\nx = 1\n```", $this->convert( '<pre>x = 1</pre>' ) );
+	}
+
 	public function test_scripts_styles_and_noscript_produce_nothing(): void {
 		$this->assertSame(
 			'Texte.',
