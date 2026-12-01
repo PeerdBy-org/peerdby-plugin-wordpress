@@ -59,10 +59,14 @@ db: ## Démarre la base MariaDB d'essai
 		--security-opt label=disable -e MARIADB_ROOT_PASSWORD=$(DB_PASS) -e MARIADB_DATABASE=wordpress \
 		$(DB_IMAGE) >/dev/null
 	@$(PODMAN) start $(DB) >/dev/null
-	@for i in $$(seq 1 30); do \
-		$(PODMAN) exec $(DB) mariadb-admin ping -uroot -p$(DB_PASS) --silent 2>/dev/null && break; sleep 1; \
+	@# Prête quand une requête authentifiée passe en TCP : le serveur temporaire de la première initialisation n'écoute pas en
+	@# TCP, et `mariadb-admin ping` le dit vivant même sans le mot de passe (CI du 01/12 : « Access denied » pendant l'initialisation).
+	@for i in $$(seq 1 90); do \
+		$(PODMAN) exec $(DB) mariadb --protocol=tcp -h127.0.0.1 -uroot -p$(DB_PASS) -e 'SELECT 1' >/dev/null 2>&1 && break; \
+		[ $$i -lt 90 ] || { echo "La base d'essai n'a pas démarré en 90 s." >&2; exit 1; }; \
+		sleep 1; \
 	done
-	@$(PODMAN) exec $(DB) mariadb -uroot -p$(DB_PASS) -e 'CREATE DATABASE IF NOT EXISTS wptests'
+	@$(PODMAN) exec $(DB) mariadb --protocol=tcp -h127.0.0.1 -uroot -p$(DB_PASS) -e 'CREATE DATABASE IF NOT EXISTS wptests'
 
 test: db ## Tests PHPUnit, avec la suite de tests de WordPress
 	$(RUN) --network $(NET) -v $(CURDIR):/app -w /app --entrypoint php \
