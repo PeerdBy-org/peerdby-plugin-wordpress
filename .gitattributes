@@ -16,3 +16,4 @@
 /CHANGELOG.md export-ignore
 /cliff.toml export-ignore
 /wiki export-ignore
+/.wordpress-org export-ignore

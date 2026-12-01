@@ -11,6 +11,11 @@ COMPOSER_IMAGE := docker.io/library/composer:2
 CLIFF_IMAGE    := docker.io/orhunp/git-cliff:2.14.2
 # Plugin Check figé, pour que la CI juge chaque version avec les mêmes règles.
 PLUGIN_CHECK   := 2.2.0
+# Tous les contrôles de Plugin Check : sans le chargement de son cli.php avant WordPress, WP-CLI ne fait que les contrôles statiques
+# (les contrôles à l'exécution, sur les scripts et styles chargés, n'existent pas). Puis les contrôles expérimentaux et ceux de
+# faible gravité, que WP-CLI tait par défaut.
+CHECK_ALL      := --require=./wp-content/plugins/plugin-check/cli.php --include-experimental \
+                  --include-low-severity-errors --include-low-severity-warnings
 
 NET      := peerdby-wp-net
 DB       := peerdby-wp-db
@@ -84,13 +89,12 @@ down: ## Arrête et efface le WordPress et la base d'essai
 wp: ## Commande WP-CLI sur le WordPress d'essai : make wp ARGS="plugin list"
 	$(CLI) wp $(ARGS)
 
-check: ## Plugin Check (l'outil de l'équipe de revue de WordPress.org)
-	@$(CLI) wp plugin is-installed plugin-check || $(CLI) wp plugin install plugin-check --version=$(PLUGIN_CHECK)
-	$(CLI) wp plugin activate plugin-check
-	$(CLI) wp plugin check peerdby $(ARGS)
+# Le dépôt porte des fichiers de développement (.gitignore, tests…) que Plugin Check refuse à bon droit : c'est l'archive qui
+# compte, celle qu'installent les sites et que recevra WordPress.org.
+check: check-zip ## Plugin Check, tous contrôles, sur le contenu de l'archive (comme check-zip)
 
-# Le contenu exact de l'archive, pas le dépôt : c'est lui qu'installent les sites. Échoue sur toute erreur ; les
-# avertissements restent affichés.
+# Le contenu exact de l'archive, pas le dépôt : c'est lui qu'installent les sites (et que relira WordPress.org). Tous les
+# contrôles ; échoue sur toute erreur, les avertissements restent affichés.
 check-zip: zip up ## Plugin Check sur le contenu de l'archive (WordPress d'essai de make up)
 	@rm -rf dist/check && mkdir -p dist/check
 	@v=$$(python3 -I tools/release.py version) && python3 -I -m zipfile -e dist/peerdby-$$v.zip dist/check
@@ -98,7 +102,7 @@ check-zip: zip up ## Plugin Check sur le contenu de l'archive (WordPress d'essai
 	@$(CLI) wp plugin activate plugin-check >/dev/null
 	@$(RUN) --network $(NET) --user 33:33 $(WP_DB_ENV) -v $(WP_HTML):/var/www/html \
 		-v $(CURDIR)/dist/check/peerdby:/var/www/html/wp-content/plugins/peerdby:ro $(CLI_IMAGE) \
-		wp plugin check peerdby --format=csv > dist/plugin-check.csv; status=$$?; cat dist/plugin-check.csv; \
+		wp plugin check peerdby $(CHECK_ALL) --format=csv > dist/plugin-check.csv; status=$$?; cat dist/plugin-check.csv; \
 		[ $$status -eq 0 ] || exit $$status; \
 		! grep -q ',ERROR,' dist/plugin-check.csv || { echo "Plugin Check : erreur dans l'archive" >&2; exit 1; }
 
