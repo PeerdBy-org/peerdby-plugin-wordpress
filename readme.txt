@@ -8,21 +8,21 @@ Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Shows the Peerdby certification of your posts and pages: the expert's statement, the structured data, the badge and an optional Markdown version.
+Shows the Peerdby certification of your posts and pages: the expert badge and its details, the structured data and an optional Markdown version.
 
 == Description ==
 
 Peerdby connects publishers with verified experts who review and certify their articles. Once an article is certified on Peerdby, this plugin publishes that certification on the WordPress page, rendered by the server so that readers, search engines and AI assistants can read it:
 
-* the certification statement, in the HTML of the page, with a link to the public verification page;
+* the Peerdby badge, in the form you choose for each page (expert card, unfolding pill, simple pill, or none);
+* under the badge, the certification details, in a folded block of the page's HTML that readers can unfold, with a link to the public verification page;
 * the structured data (JSON-LD) produced by Peerdby, that points to your article without replacing your SEO plugin's markup;
 * the HTTP headers of the certification;
-* the Peerdby badge, in the form you choose for each page (expert card, unfolding pill, simple pill, or none);
 * optionally, a Markdown version of the page at its address followed by `.md`.
 
 The plugin follows the state of the certificate: a suspended or revoked certificate disappears from the page within the hour, and a page whose last check failed raises a warning in your administration.
 
-To link a page, enter the identifier of its certificate (or paste its verification link) in the Peerdby box of the editor. The statement goes at the top of the content and the badge at the end, unless you place the "Peerdby statement" and "Peerdby badge" blocks, or the `[peerdby_mention]` and `[peerdby_badge]` shortcodes, yourself.
+To link a page, enter the identifier of its certificate (or paste its verification link) in the Peerdby box of the editor. The badge and its certification details go at the end of the content, unless you place the "Peerdby badge" block, or the `[peerdby_badge]` shortcode, yourself: the details always follow the badge.
 
 The texts published on your pages are in French.
 
@@ -32,7 +32,7 @@ The texts published on your pages are in French.
 2. In the editor of a certified post or page, enter its certificate identifier in the Peerdby box, then save.
 3. If the certificate awaits its address, attach the address shown in the box on the certificate page, in your Peerdby space.
 
-Settings > Peerdby lets you choose the content types, turn off the default positions, and turn on the Markdown version.
+Settings > Peerdby lets you choose the content types, turn off the default position at the end of the content, and turn on the Markdown version.
 
 == Frequently Asked Questions ==
 
@@ -44,7 +44,7 @@ No. The plugin never calls Peerdby while a page is displayed: it reads the state
 
 No. The badge script is shipped with the plugin. The visitor's browser only reads the badge data and the expert's photo from Peerdby.
 
-= Where does the statement appear? =
+= Where do the badge and its certification details appear? =
 
 At the end of the content: the badge, and centred under it, in the same container, the "Détails de la certification" block, folded by default, that readers can unfold and that robots and AI tools read in the page. To move them, place the Peerdby badge block, which the Peerdby box can place for you, or the [peerdby_badge] shortcode: the details always follow the badge. In the block editor, the badge block shows the details as the published page will.
 

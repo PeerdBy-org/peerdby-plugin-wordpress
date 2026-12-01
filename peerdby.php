@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Peerdby
  * Plugin URI:        https://github.com/PeerdBy-org/peerdby-plugin-wordpress/wiki
- * Description:       Shows the Peerdby certification of your posts and pages: the statement, the structured data, the badge and an optional Markdown version.
+ * Description:       Shows the Peerdby certification of your posts and pages: the expert badge and its details, the structured data and an optional Markdown version.
  * Version:           0.1.0
  * Requires at least: 7.1
  * Requires PHP:      7.4

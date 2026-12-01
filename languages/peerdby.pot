@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T12:18:19+00:00\n"
+"POT-Creation-Date: 2026-12-01T18:42:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: peerdby\n"
@@ -27,7 +27,7 @@ msgstr ""
 
 #. Description of the plugin
 #: peerdby.php
-msgid "Shows the Peerdby certification of your posts and pages: the statement, the structured data, the badge and an optional Markdown version."
+msgid "Shows the Peerdby certification of your posts and pages: the expert badge and its details, the structured data and an optional Markdown version."
 msgstr ""
 
 #. Author URI of the plugin

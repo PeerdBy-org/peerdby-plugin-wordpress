@@ -25,11 +25,6 @@ msgstr "Peerdby"
 msgid "https://www.peerdby.com/"
 msgstr "https://www.peerdby.com/"
 
-#. Description of the plugin
-#: peerdby.php
-msgid "Shows the Peerdby certification of your posts and pages: the statement, the structured data, the badge and an optional Markdown version."
-msgstr "Affiche la certification Peerdby de vos articles et de vos pages : la mention, les données structurées, le badge et, en option, une version Markdown."
-
 #: src/admin/class-meta-box.php:91
 msgid "Expert card"
 msgstr "Fiche de l'expert"
@@ -353,3 +348,8 @@ msgstr "Pose le badge Peerdby de cet article ou de cette page, avec ses détails
 msgctxt "block description"
 msgid "Places the Peerdby badge and certification details of this post or page. Kept for the pages that carry it: the Peerdby badge block replaces it."
 msgstr "Pose le badge Peerdby et les détails de certification de cet article ou de cette page. Gardé pour les pages qui le portent : le bloc Badge Peerdby le remplace."
+
+#. Description of the plugin
+#: peerdby.php
+msgid "Shows the Peerdby certification of your posts and pages: the expert badge and its details, the structured data and an optional Markdown version."
+msgstr "Affiche la certification Peerdby de vos articles et de vos pages : le badge de l'expert et ses détails, les données structurées et, en option, une version Markdown."

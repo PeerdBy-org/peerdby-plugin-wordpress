@@ -86,15 +86,17 @@ L'extension est destinée au répertoire de WordPress.org, sous l'identifiant `p
    <https://wordpress.org/plugins/developers/add/> avec le compte `peerdby`, puis la revue de l'équipe de WordPress.org.
 2. **Une fois l'extension acceptée** :
    - dans le profil WordPress.org du compte (Account & Security), générer un mot de passe SVN ;
-   - dans GitHub, l'environnement `wordpress-org`, réservé aux tags `v*`, avec les secrets `SVN_USERNAME` (`peerdby`) et
-     `SVN_PASSWORD` ; ils ne servent qu'au job `wordpress-org` ;
+   - dans GitHub, l'environnement `wordpress-org` (réservé aux tags `v*`, avec un relecteur obligatoire), y poser les secrets
+     `SVN_USERNAME` (`peerdby`) et `SVN_PASSWORD` ; ils ne servent qu'au job `wordpress-org` ;
    - sur WordPress.org, activer la confirmation des versions : une version envoyée attend qu'on la confirme avant d'être
      distribuée aux sites ;
    - envoyer la version acceptée : Actions → release → Run workflow, sur son tag ;
    - sur translate.wordpress.org, demander les droits de relecture du français (« Project Translation Editor ») et y
      importer `languages/peerdby-fr_FR.po`. L'archive ne livre aucune traduction : WordPress.org les distribue aux sites.
-3. **Ensuite, chaque tag `vX.Y.Z`** envoie la version au SVN de WordPress.org, après la version GitHub et avec la même archive :
-   `trunk`, puis `tags/X.Y.Z` (`tools/wordpress-org.sh`). Les images de la page du répertoire (icône, bannière, captures) se
+3. **Ensuite, chaque tag `vX.Y.Z`** envoie la version au SVN de WordPress.org, après la version GitHub et avec la même archive,
+   une fois le job `wordpress-org` approuvé par un relecteur de l'environnement : `trunk`, puis `tags/X.Y.Z`
+   (`tools/wordpress-org.sh`). Avant l'acceptation de l'extension, ce job est à refuser : il n'aurait aucun dépôt SVN où
+   envoyer. Les images de la page du répertoire (icône, bannière, captures) se
    rangent dans `.wordpress-org/`, publié dans `assets`.
 
 ## Licence
