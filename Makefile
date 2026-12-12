@@ -3,7 +3,7 @@
 
 PODMAN         ?= podman
 RUN            := $(PODMAN) run --rm --security-opt label=disable
-WP_IMAGE       := docker.io/library/wordpress:7.1-php8.3-apache
+WP_IMAGE       := docker.io/library/wordpress:7.2-php8.3-apache
 CLI_IMAGE      := docker.io/library/wordpress:cli-php8.3
 DB_IMAGE       := docker.io/library/mariadb:11.4
 COMPOSER_IMAGE := docker.io/library/composer:2
