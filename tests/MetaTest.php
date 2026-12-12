@@ -51,4 +51,14 @@ final class MetaTest extends Peerdby_Test_Case {
 		update_post_meta( $post_id, Meta::BADGE, 'autre' );
 		$this->assertSame( 'card', Meta::badge( $post_id ) );
 	}
+
+	public function test_delete_removes_the_meta_and_ignores_an_id_that_names_no_page(): void {
+		$post_id = (int) self::factory()->post->create();
+		update_post_meta( $post_id, Meta::BADGE, 'compact' );
+		Meta::delete( $post_id, Meta::BADGE );
+		$this->assertSame( '', get_post_meta( $post_id, Meta::BADGE, true ) );
+		Meta::delete( 0, Meta::BADGE );
+		Meta::delete( -1, Meta::BADGE );
+		$this->assertSame( 'card', Meta::badge( $post_id ) );
+	}
 }

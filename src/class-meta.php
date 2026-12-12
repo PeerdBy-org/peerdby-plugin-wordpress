@@ -114,4 +114,17 @@ final class Meta {
 	public static function badge( int $post_id ): string {
 		return self::sanitize_badge( get_post_meta( $post_id, self::BADGE, true ) );
 	}
+
+	/**
+	 * Retire une métadonnée d'une page. Depuis WordPress 7.2, delete_post_meta() n'accepte qu'un identifiant positif :
+	 * un identifiant nul ou négatif ne désigne aucune page, il n'y a donc rien à retirer.
+	 *
+	 * @param int    $post_id Page.
+	 * @param string $key     Clé de la métadonnée.
+	 */
+	public static function delete( int $post_id, string $key ): void {
+		if ( $post_id > 0 ) {
+			delete_post_meta( $post_id, $key );
+		}
+	}
 }

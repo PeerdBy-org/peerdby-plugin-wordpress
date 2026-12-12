@@ -208,9 +208,9 @@ final class State {
 	 */
 	public static function clear( int $post_id ): void {
 		$had_state = '' !== get_post_meta( $post_id, Meta::STATE, true );
-		delete_post_meta( $post_id, Meta::STATE );
-		delete_post_meta( $post_id, Meta::READ_AT );
-		delete_post_meta( $post_id, Meta::ALERT );
+		Meta::delete( $post_id, Meta::STATE );
+		Meta::delete( $post_id, Meta::READ_AT );
+		Meta::delete( $post_id, Meta::ALERT );
 		if ( $had_state ) {
 			self::changed( $post_id );
 		}
@@ -272,7 +272,7 @@ final class State {
 		if ( self::needs_alert( $state ) ) {
 			update_post_meta( $post_id, Meta::ALERT, '1' );
 		} else {
-			delete_post_meta( $post_id, Meta::ALERT );
+			Meta::delete( $post_id, Meta::ALERT );
 		}
 		if ( self::fingerprint( $state ) !== self::fingerprint( $previous ) ) {
 			self::changed( $post_id );

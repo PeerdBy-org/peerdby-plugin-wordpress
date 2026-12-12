@@ -120,7 +120,7 @@ final class Rest {
 		$post_id = (int) $request['id'];
 		$input   = trim( (string) $request['input'] );
 		if ( '' === $input ) {
-			delete_post_meta( $post_id, Meta::CERTIFICATE_ID );
+			Meta::delete( $post_id, Meta::CERTIFICATE_ID );
 			State::clear( $post_id );
 			return new \WP_REST_Response( State_View::build( $post_id ) );
 		}

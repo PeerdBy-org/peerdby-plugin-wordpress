@@ -138,7 +138,7 @@ final class Meta_Box {
 			if ( null !== $id ) {
 				update_post_meta( $post_id, Meta::CERTIFICATE_ID, $id );
 			} elseif ( '' === $input ) {
-				delete_post_meta( $post_id, Meta::CERTIFICATE_ID );
+				Meta::delete( $post_id, Meta::CERTIFICATE_ID );
 			}
 			if ( isset( $_POST['peerdby_badge'] ) ) {
 				update_post_meta( $post_id, Meta::BADGE, Meta::sanitize_badge( sanitize_key( wp_unslash( $_POST['peerdby_badge'] ) ) ) );
