@@ -4,7 +4,7 @@ Tags: certification, expert review, structured data, json-ld, trust
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,9 @@ Terms of use: https://www.peerdby.com/cgu
 Privacy policy: https://www.peerdby.com/confidentialite
 
 == Changelog ==
+
+= 0.1.3 =
+* Added: Show the Peerdby logo on the plugin's blocks and settings page
 
 = 0.1.2 =
 * Added: Support WordPress 7.2
