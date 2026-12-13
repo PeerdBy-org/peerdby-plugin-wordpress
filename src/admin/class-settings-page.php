@@ -61,7 +61,13 @@ final class Settings_Page {
 		$name     = Settings::OPTION;
 		?>
 		<div class="wrap">
-			<h1>Peerdby</h1>
+			<h1>
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 5 42 42" width="30" height="30" aria-hidden="true" focusable="false" style="vertical-align: middle; margin-inline-end: 8px;">
+					<circle cx="20" cy="26" r="12" fill="none" stroke="#0e7c5e" stroke-width="2.2" />
+					<circle cx="34" cy="26" r="12" fill="none" stroke="#0e7c5e" stroke-width="2.2" stroke-dasharray="5 3.5" stroke-dashoffset="2" />
+					<line x1="23.5" y1="26" x2="30.5" y2="26" stroke="#0e7c5e" stroke-width="2.2" stroke-linecap="round" />
+				</svg>Peerdby
+			</h1>
 			<?php if ( ! Origin::is_production() ) : ?>
 				<p class="description">
 					<?php
