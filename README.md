@@ -97,7 +97,10 @@ L'extension est destinée au répertoire de WordPress.org, sous l'identifiant `p
    une fois le job `wordpress-org` approuvé par un relecteur de l'environnement : `trunk`, puis `tags/X.Y.Z`
    (`tools/wordpress-org.sh`). Avant l'acceptation de l'extension, ce job est à refuser : il n'aurait aucun dépôt SVN où
    envoyer. Les images de la page du répertoire (icône, bannière, captures) se
-   rangent dans `.wordpress-org/`, publié dans `assets`.
+   rangent dans `.wordpress-org/`, publié dans `assets`. L'icône reprend le logo carré teal de Peerdby : `icon.svg`, avec les
+   PNG de 128 et 256 px que WordPress.org exige en secours. La bannière (`banner-772x250.png`, plus `banner-1544x500.png`
+   pour les écrans haute densité) centre le logo teal sur un fond du même teal, avec le nom « Peerdby » rendu en Georgia,
+   la police du logo. Le script ne remplace jamais une version publiée : une image changée part avec la version suivante.
 
 ## Licence
 
