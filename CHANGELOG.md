@@ -5,6 +5,14 @@ All notable changes to the Peerdby plugin for WordPress are documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4](https://github.com/PeerdBy-org/peerdby-plugin-wordpress/compare/v0.1.3...v0.1.4) - 2026-12-16
+
+### Fixed
+
+- Send the icon and banner to the WordPress.org page
+- Show the certification again after more than 24 hours without reaching Peerdby
+- Keep the verification address intact in the badge script tag
+- Refuse to save the settings without any content type
 ## [0.1.3](https://github.com/PeerdBy-org/peerdby-plugin-wordpress/compare/v0.1.2...v0.1.3) - 2026-12-13
 
 ### Added
