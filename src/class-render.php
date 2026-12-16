@@ -321,9 +321,13 @@ final class Render {
 		if ( self::BADGE_HANDLE !== $handle || ! is_string( $tag ) || null === self::$badge_verify_url ) {
 			return $tag;
 		}
-		return preg_replace(
+		$attribute = ' data-verify="' . esc_url( self::$badge_verify_url ) . '"';
+		// Un rappel, parce que dans une chaîne de remplacement un `$0` ou un `$1` de l'adresse désignerait une capture.
+		return preg_replace_callback(
 			'/<script\b/',
-			'<script data-verify="' . esc_url( self::$badge_verify_url ) . '"',
+			static function ( array $matches ) use ( $attribute ): string {
+				return $matches[0] . $attribute;
+			},
 			$tag,
 			1
 		);

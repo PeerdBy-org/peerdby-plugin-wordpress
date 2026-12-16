@@ -61,6 +61,22 @@ final class RenderTest extends Peerdby_Test_Case {
 		$this->assertStringContainsString( 'data-verify="https://www.peerdby.com/app/verify/CERT-2026-abcdef123456"', (string) $tag );
 	}
 
+	public function test_badge_script_keeps_a_dollar_sign_in_the_verify_url(): void {
+		$post_id = Kit_Fixture::linked_post();
+		$verify  = 'https://www.peerdby.com/app/verify/$0$1/' . Kit_Fixture::CERT;
+		Kit_Fixture::read(
+			$post_id,
+			array(
+				'verify_url' => $verify,
+				'byline'     => array( 'verify_url' => $verify ),
+			)
+		);
+		$this->render( $post_id );
+		$tag = Render::filter_badge_tag( '<script src="https://example.org/wp-content/plugins/peerdby/assets/badge.js" defer></script>', Render::BADGE_HANDLE );
+		// Dans un remplacement de `preg_replace`, `$0` et `$1` désignent des captures : l'adresse doit passer telle quelle.
+		$this->assertStringContainsString( 'data-verify="' . $verify . '"', (string) $tag );
+	}
+
 	public function test_the_certification_details_get_their_style(): void {
 		$post_id = Kit_Fixture::linked_post();
 		Kit_Fixture::read( $post_id );
