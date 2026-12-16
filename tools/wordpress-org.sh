@@ -19,7 +19,12 @@ set -euo pipefail
 archive="${1:?archive peerdby-X.Y.Z.zip attendue}"
 version="${2:?numéro X.Y.Z attendu}"
 url="${SVN_URL:-https://plugins.svn.wordpress.org/peerdby}"
-assets="${ASSETS_DIR:-.wordpress-org}"
+# Chemin absolu, ou vide sans dossier : le script se place ensuite dans la copie de travail du SVN, où un chemin relatif ne
+# désigne plus rien (v0.1.3 : les images y restaient non versionnées, jamais envoyées).
+assets=""
+if [ -d "${ASSETS_DIR:-.wordpress-org}" ]; then
+	assets="$(cd "${ASSETS_DIR:-.wordpress-org}" && pwd)"
+fi
 svn_opts=(--non-interactive --no-auth-cache)
 
 warn() {
@@ -54,14 +59,14 @@ fi
 svn checkout "${svn_opts[@]}" --quiet --depth immediates "$url" "$work/svn"
 svn update "${svn_opts[@]}" --quiet --set-depth infinity "$work/svn/trunk"
 rsync --recursive --checksum --delete --exclude .svn "$work/archive/peerdby/" "$work/svn/trunk/"
-if [ -d "$assets" ]; then
+if [ -n "$assets" ]; then
 	svn update "${svn_opts[@]}" --quiet --set-depth infinity "$work/svn/assets"
 	rsync --recursive --checksum --delete --exclude .svn "$assets/" "$work/svn/assets/"
 fi
 
 cd "$work/svn"
 svn add --quiet --force --parents --depth infinity trunk
-if [ -d "$assets" ]; then
+if [ -n "$assets" ]; then
 	svn add --quiet --force --parents --depth infinity assets
 	# Sans type, le navigateur télécharge l'image au lieu de l'afficher sur la page du répertoire.
 	while IFS= read -r -d '' image; do
