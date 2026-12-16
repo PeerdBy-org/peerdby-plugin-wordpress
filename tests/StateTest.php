@@ -119,6 +119,21 @@ final class StateTest extends Peerdby_Test_Case {
 		$kit = State::get( $post_id )['kit'];
 		$this->assertNull( $kit['byline'], 'les champs personnels sont retirés' );
 		$this->assertNull( $kit['jsonld'] );
+		$this->assertNull( State::get( $post_id )['etag'], 'l\'ETag part avec eux' );
+	}
+
+	public function test_a_purged_state_is_read_again_in_full(): void {
+		$post_id = Kit_Fixture::linked_post();
+		Kit_Fixture::read( $post_id );
+		$this->age( $post_id, DAY_IN_SECONDS + 60 );
+		State::purge_if_stale( $post_id );
+
+		// Avec l'ancien ETag, le Registry revenu répondrait `304` : l'état redeviendrait frais sans la mention.
+		Kit_Fixture::respond( 200, Kit_Fixture::kit( array(), (string) get_permalink( $post_id ) ), array( 'etag' => '"v2"' ) );
+		State::refresh( $post_id );
+		$this->assertArrayNotHasKey( 'If-None-Match', Kit_Fixture::$requests[0]['args']['headers'] );
+		$this->assertIsArray( State::renderable( $post_id ), 'la certification revient' );
+		$this->assertSame( '"v2"', State::get( $post_id )['etag'] );
 	}
 
 	public function test_minimum_interval_between_reads(): void {

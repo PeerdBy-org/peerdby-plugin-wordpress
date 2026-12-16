@@ -195,6 +195,9 @@ final class State {
 		$previous               = $state;
 		$state['kit']['byline'] = null;
 		$state['kit']['jsonld'] = null;
+		// L'ETag désignait le kit entier : renvoyé, il ferait répondre `304` au Registry revenu ; l'état redeviendrait alors frais
+		// sans la mention retirée, tant que le kit ne change pas.
+		$state['etag'] = null;
 		self::save( $post_id, $state, $previous );
 		// L'empreinte, prise à l'instant présent pour les deux états, ne voit pas ce passage : sans ce vidage, une page en
 		// cache garderait la mention que la règle des 24 heures retire.
