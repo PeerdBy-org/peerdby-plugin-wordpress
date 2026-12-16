@@ -88,41 +88,41 @@ msgid "Too many requests: try again in a minute."
 msgstr "Trop de demandes : réessayez dans une minute."
 
 #. translators: %s: Peerdby origin used for testing.
-#: src/admin/class-settings-page.php:69
+#: src/admin/class-settings-page.php:100
 #: src/admin/class-state-view.php:229
 #, php-format
 msgid "Peerdby (staging): %s."
 msgstr "Peerdby (recette) : %s."
 
-#: src/admin/class-settings-page.php:77
+#: src/admin/class-settings-page.php:108
 msgid "Content types"
 msgstr "Types de contenu"
 
-#: src/admin/class-settings-page.php:80
+#: src/admin/class-settings-page.php:111
 msgid "Posts"
 msgstr "Articles"
 
-#: src/admin/class-settings-page.php:81
+#: src/admin/class-settings-page.php:112
 msgid "Pages"
 msgstr "Pages"
 
-#: src/admin/class-settings-page.php:85
+#: src/admin/class-settings-page.php:116
 msgid "Default positions"
 msgstr "Positions par défaut"
 
-#: src/admin/class-settings-page.php:89
+#: src/admin/class-settings-page.php:120
 msgid "Turn off for a theme that places the Peerdby blocks in its templates."
 msgstr "À éteindre pour un thème qui place les blocs Peerdby dans ses modèles."
 
-#: src/admin/class-settings-page.php:93
+#: src/admin/class-settings-page.php:124
 msgid "Markdown version"
 msgstr "Version Markdown"
 
-#: src/admin/class-settings-page.php:96
+#: src/admin/class-settings-page.php:127
 msgid "Serve a Markdown version of each linked page, at its address followed by .md"
 msgstr "Servir une version Markdown de chaque page liée, à son adresse suivie de .md"
 
-#: src/admin/class-settings-page.php:97
+#: src/admin/class-settings-page.php:128
 msgid "Leave it off if another plugin already serves your pages in Markdown."
 msgstr "À laisser éteinte si une autre extension sert déjà vos pages en Markdown."
 
@@ -280,11 +280,11 @@ msgstr "Lu chez Peerdby le %s."
 msgid "Peerdby is not responding."
 msgstr "Peerdby ne répond pas."
 
-#: blocks/badge/index.js:23
+#: blocks/badge/index.js:62
 msgid "Peerdby badge: it appears here on the published page."
 msgstr "Badge Peerdby : il s'affiche ici, sur la page publiée."
 
-#: blocks/mention/index.js:14
+#: blocks/mention/index.js:52
 msgid "Peerdby certification statement: it appears here on the published page."
 msgstr "Mention de certification Peerdby : elle s'affiche ici, sur la page publiée."
 
@@ -323,7 +323,7 @@ msgstr "Placez-les dans l'article pour les voir ici et les déplacer."
 msgid "Place in the article"
 msgstr "Placer dans l'article"
 
-#: src/admin/class-settings-page.php:88
+#: src/admin/class-settings-page.php:119
 msgid "Place the badge and its certification details at the end of the content, when a page does not place them"
 msgstr "Poser le badge et ses détails de certification en fin de contenu, quand une page ne les place pas"
 
@@ -353,3 +353,7 @@ msgstr "Pose le badge Peerdby et les détails de certification de cet article ou
 #: peerdby.php
 msgid "Shows the Peerdby certification of your posts and pages: the expert badge and its details, the structured data and an optional Markdown version."
 msgstr "Affiche la certification Peerdby de vos articles et de vos pages : le badge de l'expert et ses détails, les données structurées et, en option, une version Markdown."
+
+#: src/admin/class-settings-page.php:65
+msgid "Choose at least one content type: Peerdby applies to posts, pages or both. The previous choice has been kept."
+msgstr "Choisissez au moins un type de contenu : Peerdby s'applique aux articles, aux pages ou aux deux. Le choix précédent a été conservé."

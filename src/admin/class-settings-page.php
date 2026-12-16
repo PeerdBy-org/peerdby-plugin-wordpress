@@ -36,11 +36,36 @@ final class Settings_Page {
 			Settings::OPTION,
 			array(
 				'type'              => 'array',
-				'sanitize_callback' => array( Settings::class, 'sanitize' ),
+				'sanitize_callback' => array( self::class, 'sanitize_on_save' ),
 				'default'           => Settings::sanitize( array() ),
 				'show_in_rest'      => false,
 			)
 		);
+	}
+
+	/**
+	 * Nettoie l'option à l'enregistrement : une liste vide de types de contenu est refusée avec un message ; le choix précédent
+	 * reste et les autres réglages du même envoi s'enregistrent (REQ-1.1). La lecture garde ce qui est stocké : aucun site ne
+	 * change de réglage à une mise à jour.
+	 *
+	 * @param mixed $value Valeur reçue.
+	 * @return array{post_types: string[], default_positions: bool, markdown: bool}
+	 */
+	public static function sanitize_on_save( $value ): array {
+		$settings = Settings::sanitize( $value );
+		if ( array() !== $settings['post_types'] ) {
+			return $settings;
+		}
+		$settings['post_types'] = Settings::post_types();
+		// Fonction de l'administration seulement : WordPress la teste de même dans `sanitize_option()`.
+		if ( function_exists( 'add_settings_error' ) ) {
+			add_settings_error(
+				Settings::OPTION,
+				'peerdby_post_types',
+				__( 'Choose at least one content type: Peerdby applies to posts, pages or both. The previous choice has been kept.', 'peerdby' )
+			);
+		}
+		return $settings;
 	}
 
 	/**
